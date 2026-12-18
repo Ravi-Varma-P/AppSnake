@@ -3,10 +3,10 @@ import { readFileSync, writeFileSync } from 'node:fs'
 
 const read = path => readFileSync('dist' + path, 'utf8')
 const data = (path, type) => 'data:' + type + ';base64,' + readFileSync('dist' + path).toString('base64')
-const html = read('/index.html')
+const html = read('/controls.html')
   .replace(/<script [^>]*src="(\/assets\/[^"]+\.js)"><\/script>/, (_, file) =>
     '<script type="module">' + read(file).replaceAll('</script', '<\\/script') + '</script>')
-  .replace(/<link rel="stylesheet" [^>]*href="(\/assets\/[^"]+\.css)">/, (_, file) =>
+  .replace(/<link rel="stylesheet" [^>]*href="(\/assets\/[^"]+\.css)">/g, (_, file) =>
     '<style>' + read(file).replace(/url\((\/assets\/[^)]+\.(woff2?))\)/g,
       (_, path, format) => 'url(' + data(path, 'font/' + format) + ')') + '</style>')
   .replaceAll('/face.svg', data('/face.svg', 'image/svg+xml'))

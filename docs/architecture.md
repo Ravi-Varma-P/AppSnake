@@ -4,14 +4,20 @@ The app uses browser-native rendering and TypeScript. Vite builds static files. 
 
 | Area | Responsibility |
 | --- | --- |
-| index.html, src/main.ts, src/style.css | Accessible app shell and preview navigation |
+| index.html, src/game.ts, src/game.css | Endless demo and DOM grid renderer |
+| src/engine.ts | Movement, collision, random placement and scoring |
+| controls.html, src/main.ts, src/style.css | Accessible app shell and preview navigation |
 | public | Original vector mascot and sample icons |
 | src/config/rules.ts | V4 constants and record key format |
 | src/ui/input.ts | Key and swipe direction mapping |
 | tests/unit, tests/e2e | Pure logic and browser scenarios |
 | scripts/preview.mjs | Package the single-entry Phase 3 control preview |
 
-## Interfaces for upcoming work
+## Endless playtest
+
+The demo supersedes the finite-board assumptions below. It uses one pickup, a shuffled repeating set, a three-step combo allowance and no clear bonus. Free mode wraps on both axes, including for path distance. The body caps at 239 cells to leave one pickup space. Only the board border warns of imminent impact. The renderer adds no preview cells.
+
+## Original V4 plans for future review
 
 1. Import an image in a lazy-loaded module. Keep data on-device. Decode upright, reduce the long edge to 1,600 pixels and release the full-size source. Estimate row and column pitch, then filter candidate squares using alignment, contrast and shape. Keep only selected crops for overlap checks.
 2. Offer a draggable four-corner grid with row and column steppers and a manual crop tool. Select 5–60 icons. Disable Add a crop at capacity. Convert to 128-pixel square sprites. The demo can supply the same sprite interface without importing the detector.
