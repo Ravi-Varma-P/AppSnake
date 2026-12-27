@@ -1,6 +1,6 @@
-const cell=(x:number,y:number)=>y*12+x
+export const cell=(x:number,y:number)=>y*12+x
 export const xy=(p:number):[number,number]=>[p%12,Math.floor(p/12)]
-const start=cell(5,10)
+const starter = [cell(6,9), cell(5,9), cell(4,9)]
 export const moves:Record<string,number>={up:-12,down:12,left:-1,right:1}
 export const modes=[
   {name:'Free',wrap:true,initial:4,size:12},
@@ -27,10 +27,10 @@ export interface Run {
   target:number
   icon:number
 }
-export function newRun(level:number,random=Math.random){
-  const s:Run={level,mode:modes[level]!,deck:[],icon:0,target:-1,body:[start],trail:[],queue:[],dir:0,score:0,combo:0,budget:0,left:0,best:0,reason:'',eaten:0,random}
+export function newRun(level:number,random=Math.random, count=modes[level]!.size){
+  const s:Run={level,mode:modes[level]!,deck:[],icon:0,target:-1,body:starter.slice(),trail:[],queue:[],dir:0,score:0,combo:0,budget:0,left:0,best:0,reason:'',eaten:0,random}
   // Shuffle once per run. The same sequence loops, each time at fresh positions.
-  s.deck=Array.from({length:s.mode.size},(_,i)=>i)
+  s.deck=Array.from({length:count},(_,i)=>i)
   for(let i=s.deck.length-1;i>0;i--){
     const j=Math.floor(random()*(i+1))
     ;[s.deck[i],s.deck[j]]=[s.deck[j]!,s.deck[i]!]
@@ -38,14 +38,18 @@ export function newRun(level:number,random=Math.random){
   spawn(s)
   return s
 }
+function openingSpot(p:number){
+  const [x,y]=xy(p)
+  return x>=2 && x<=10 && y>=4 && y<=7 && Math.abs(x-7)+Math.abs(y-9)>3
+}
 function spawn(s:Run){
   const used=new Set(s.body)
   const empty=[]
-  for(let p=0;p<240;p++)if(!used.has(p))empty.push(p)
+  for(let p=0;p<240;p++)if(!used.has(p) && (s.eaten || openingSpot(p)))empty.push(p)
   s.target=empty[Math.floor(s.random()*empty.length)]!
   s.icon=s.deck[s.eaten%s.deck.length]!
 }
-function adjacent(s:Run,p:number,d:number){
+export function adjacent(s:Run,p:number,d:number){
   let [x,y]=xy(p)
   if(Math.abs(d)===1)x+=d
   else y+=d/12

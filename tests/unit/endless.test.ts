@@ -32,9 +32,9 @@ test('two queued turns apply on successive ticks', () => {
   expect(turn(run,-1)).toBe(true)
   expect(turn(run,-12)).toBe(false)
   step(run)
-  expect(run.body[0]).toBe(137)
+  expect(run.body[0]).toBe(126)
   step(run)
-  expect(run.body[0]).toBe(136)
+  expect(run.body[0]).toBe(125)
 })
 
 test.each([0,1,2,3])('mode %i cycles icons and leaves room for the next one', level => {
@@ -51,4 +51,17 @@ test.each([0,1,2,3])('mode %i cycles icons and leaves room for the next one', le
     expect(run.target).toBeLessThan(240)
     expect(run.body).not.toContain(run.target)
   }
+})
+
+test.each([5, 23, 60])('three cells at start, then one per pickup with %i icons', count => {
+  const run = newRun(0, () => 0.45, count)
+  expect(run.body).toHaveLength(3)
+  expect(new Set(run.deck).size).toBe(count)
+  expect(run.body).not.toContain(run.target)
+  run.dir = 1
+  run.target = run.body[0]! + 1
+  const icon = run.icon
+  step(run)
+  expect(run.body).toHaveLength(4)
+  expect(run.trail).toEqual([icon])
 })

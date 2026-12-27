@@ -4,7 +4,8 @@ The app uses browser-native rendering and TypeScript. Vite builds static files. 
 
 | Area | Responsibility |
 | --- | --- |
-| index.html, src/game.ts, src/game.css | Endless demo and DOM grid renderer |
+| index.html, src/game.ts, src/game.css | Game entry point and layout |
+| src/valley.js, src/art.js | Canvas renderer, art, local icon extraction and Web Audio |
 | src/engine.ts | Movement, collision, random placement and scoring |
 | controls.html, src/main.ts, src/style.css | Accessible app shell and preview navigation |
 | public | Original vector mascot and sample icons |
@@ -15,7 +16,7 @@ The app uses browser-native rendering and TypeScript. Vite builds static files. 
 
 ## Endless playtest
 
-The demo supersedes the finite-board assumptions below. It uses one pickup, a shuffled repeating set, a three-step combo allowance and no clear bonus. Free mode wraps on both axes, including for path distance. The body caps at 239 cells to leave one pickup space. Only the board border warns of imminent impact. The renderer adds no preview cells.
+The demo supersedes the finite-board assumptions below. It uses one pickup, a shuffled repeating set, a three-step combo allowance and no clear bonus. Free mode wraps on both axes, including for path distance. The body caps at 239 cells to leave one pickup space. Wall and self collisions trigger distinct reactions. The renderer adds no preview cells.
 
 ## Original V4 plans for future review
 

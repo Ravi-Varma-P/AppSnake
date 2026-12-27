@@ -17,6 +17,10 @@ Track each phase in a separate review. Check a phase when its deliverable is rea
 - [ ] 13 · Reassess demand for accounts and leaderboards.
 - [ ] 14 · Explore challenges and optional cosmetics after measuring replay interest.
 
+## Sunset Valley playtest
+
+Screenshot review, sample and custom boards, bite and collision animations, and separate music and effect controls are ready for review. Browser tests use a synthetic grid. Real phone testing, extraction accuracy, haptics and offline support remain open.
+
 ## Manual Phase 3 verification
 
 | Device | Check | Status |
