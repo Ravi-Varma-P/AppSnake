@@ -2,14 +2,16 @@
 
 A mobile-first web game where each collected app icon becomes a segment of the snake.
 
-**Endless playtest** opens with Free mode. Cross any edge to reappear on the opposite side. Warm-up, Classic and Rush have walls. Each pickup adds a segment and places one new icon on a random free square. The same set repeats until a collision. This demo uses original sample icons and works independently of screenshot processing.
+**Endless playtest** opens with Free mode. Cross any edge to reappear on the opposite side. Warm-up, Classic and Rush have walls. Each pickup adds a segment and places one new icon on a random free square. The same set repeats until a collision. The snake starts with three cells. Play with sample icons or choose **Add screenshot** to select 5–60 app icons. Review the boxes before playing. Tap to add or remove a selection and drag to adjust. Screenshots and crops stay in browser memory.
+
+**Sunset Valley** adds pixel art, continuous movement, animated bites and crash reactions. The note controls music and the speaker controls effects. Pause and choose Audio for separate volume sliders. Preferences and best scores are saved locally.
 
 ## Start on Windows
 
 Install Git and Node.js 24 with npm. Run these commands in PowerShell to try this review branch.
 
 ```powershell
-git clone --branch phase/05-endless-playtest https://github.com/Ravi-Varma-P/AppSnake.git
+git clone --branch phase/08-sunset-valley-audio https://github.com/Ravi-Varma-P/AppSnake.git
 Set-Location AppSnake
 npm.cmd ci
 npm.cmd run dev
