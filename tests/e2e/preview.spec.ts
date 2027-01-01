@@ -5,7 +5,7 @@ test('load locally, open instructions and return', async ({ page, baseURL }, inf
   page.on('request', req => {
     if (new URL(req.url()).origin !== baseURL) external.push(req.url())
   })
-  await page.goto('/')
+  await page.goto('/controls.html')
   await expect(page.getByRole('heading',{ name: 'AppSnake' })).toBeVisible()
   await page.evaluate(() => document.fonts.ready)
   expect(await page.evaluate(() => Array.from(document.images).every(img => img.naturalWidth > 0))).toBe(true)
@@ -19,7 +19,7 @@ test('load locally, open instructions and return', async ({ page, baseURL }, inf
 
 test('controls fit and recognize all directions', async ({page}, info) => {
   const open = page.getByRole('button', {name:'Test controls'})
-  await page.goto('/')
+  await page.goto('/controls.html')
   await open.click()
   const pad = page.getByRole('group', {name:'Direction pad'})
   const output = page.locator('output')

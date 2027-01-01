@@ -1,53 +1,95 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <meta name="theme-color" content="#080b14">
-    <title>AppSnake · Control check</title>
-    <link rel="icon" href="/face.svg">
-    <script type="module" src="/src/main.ts"></script>
-  </head>
-  <body>
-    <main>
-      <section id="home" aria-labelledby="title">
-        <p class="kicker">Eat everything</p>
-        <div class="art" aria-hidden="true">
-          <img src="/mascot.svg" alt="">
-          <img class="face" src="/face.svg" alt="">
-        </div>
-        <h1 id="title">AppSnake</h1>
-        <p>Turn your app drawer into a game.<br>Eat every icon to win.</p>
-        <div class="actions">
-          <button id="start">Test controls <span aria-hidden="true">→</span></button>
-          <button class="secondary" id="about">How to play</button>
-        </div>
-        <small>Phase 3 · Controls preview</small>
-      </section>
-      <section id="check" aria-labelledby="check-title" hidden>
-        <p class="kicker">AppSnake</p>
-        <h2 id="check-title" tabindex="-1">Control check</h2>
-        <p id="hint"></p>
-        <div id="surface">
-          <img src="/face.svg" width="56" height="56" alt="">
-          <output aria-live="polite">Waiting for input</output>
-        </div>
-        <div class="pad" role="group" aria-label="Direction pad">
-          <button aria-label="Up">↑</button><button aria-label="Left">←</button>
-          <button aria-label="Right">→</button><button aria-label="Down">↓</button>
-        </div>
-        <p id="progress">0 of 4 directions checked</p>
-        <button class="secondary" id="back">Back to home</button>
-      </section>
-    </main>
-    <dialog aria-labelledby="guide">
-      <form method="dialog">
-        <h2 id="guide">How to play</h2>
-        <p>In the full game, pick a screenshot or try the demo. Steer the snake through your icons. Each icon you eat joins the tail.</p>
-        <p>Clear the board without hitting a wall or your tail. Collect icons in quick succession for bonus points.</p>
-        <p>This preview lets you test the controls. Screenshot import and gameplay are coming in the next phases.</p>
-        <button>Got it</button>
-      </form>
-    </dialog>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102a31">
+<meta name="description" content="Play AppSnake. Collect colorful app icons, chain combos and see how long your snake can grow.">
+<title>AppSnake · Sunset Valley</title>
+<link rel="icon" id="favicon">
+<link rel="preload" as="image" href="/valley.webp">
+<link rel="preload" as="font" type="font/ttf" href="/valley.ttf" crossorigin>
+
+</head>
+<body>
+<div class="scene"></div><div id="lights" aria-hidden="true"></div>
+<main>
+  <div class="left">
+    <h1 aria-label="AppSnake"><canvas id="logo" width="128" height="70" aria-hidden="true"></canvas></h1>
+    <section class="wood stats" aria-label="Scoreboard">
+      <div class="points"><label for="score">Score</label><output id="score">00000</output></div>
+      <div class="metric record"><i data-art="cup"></i><span>Best</span><strong id="best">0</strong></div>
+      <div class="metric"><i data-art="apple"></i><span>Eaten</span><strong id="eaten">0</strong></div>
+      <div class="metric combo"><i data-art="bolt"></i><span>Combo</span><strong id="combo">×0</strong></div>
+      <div id="gauge"><i></i></div>
+    </section>
+    <div class="actions">
+      <button id="pause" aria-label="Pause" title="Pause (Space)" disabled><i data-art="pause"></i></button>
+      <button id="restart" aria-label="Restart" title="Restart"><i data-art="restart"></i></button>
+    </div>
+  </div>
+  <section id="cabinet" aria-label="AppSnake game">
+    <canvas id="rim" width="240" height="368" aria-hidden="true"></canvas>
+    <div id="board">
+      <canvas id="game" width="768" height="1280" role="img" aria-label="Snake board. Collect the glowing icon."></canvas>
+      <div class="start">
+        <button class="gold" id="play"><i data-art="play"></i>Play</button>
+        <button id="upload"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5V2h4m8 0h4v3m0 9v4h-4M6 18H2v-4M5 13l4-4 3 3 2-2 2 3"/><circle cx="13" cy="6" r="1"/></svg><span>Add screenshot</span></button>
+      </div>
+      <div id="count" hidden></div>
+    </div>
+    <div class="readouts"><span><i data-art="timer"></i><b id="timer">00:00</b></span><span id="steps"></span><span><i data-art="speed"></i><b id="pace">4</b> /s</span></div>
+  </section>
+  <div class="right">
+    <div class="utility">
+      <button id="music" aria-label="Music" aria-pressed="true"><i></i></button>
+      <button id="sound" aria-label="Sound effects" title="Sound" aria-pressed="true"><i data-art="sound"></i></button>
+      <button id="phone" aria-label="Play on phone" title="Play on phone"><i data-art="phone"></i></button>
+      <button id="help" aria-label="How to play" title="How to play"><i data-art="help"></i></button>
+    </div>
+    <section class="wood mode" aria-label="Game mode">
+      <span class="caption">Mode</span>
+      <div class="switch">
+        <button id="prev" aria-label="Previous mode"><i data-art="prev"></i></button>
+        <button id="choose" title="Choose game mode"><span id="mode">Free</span><small id="rule">No walls</small></button>
+        <button id="next" aria-label="Next mode"><i data-art="next"></i></button>
+      </div>
+    </section>
+    <section class="padarea">
+      <div class="pad" role="group" aria-label="Direction pad">
+        <button aria-label="Up" data-dir="up"><i data-art="arrow"></i></button>
+        <button aria-label="Left" data-dir="left"><i data-art="arrow"></i></button>
+        <div class="hub"></div>
+        <button aria-label="Right" data-dir="right"><i data-art="arrow"></i></button>
+        <button aria-label="Down" data-dir="down"><i data-art="arrow"></i></button>
+      </div>
+      <div class="keys">Arrows or WASD</div>
+    </section>
+  </div>
+</main>
+<dialog id="dialog" class="wood" aria-labelledby="title">
+ <h2 id="title"></h2><div id="copy"></div><div id="options"></div>
+</dialog>
+<div role="status" class="sr" id="status"></div>
+<input hidden id="photo" type="file" accept="image/*">
+<dialog id="review" aria-labelledby="reviewTitle">
+ <header><h2 id="reviewTitle">Your icons</h2><button id="cancel" aria-label="Close">×</button></header>
+ <div id="editor">
+  <div id="picture"><canvas id="imageView" aria-label="Tap an app icon to select it, or drag a selection to adjust"></canvas></div>
+  <div id="settings">
+   <p id="note" role="status"></p>
+   <div id="tools">
+    <p>Tap an icon to add or remove it. Drag a box to adjust it.</p>
+    <label for="size">Crop size</label><input id="size" type="range" min="3" max="25" step=".25">
+    <div class="row"><button id="detect">Auto select</button><button id="clear">Clear</button></div>
+    <div id="thumbs"></div>
+    <button id="apply" class="gold">Use icons</button>
+   </div>
+   <button id="replace">Choose screenshot</button>
+   <button id="demo">Use sample icons</button>
+   <small>Processed on this device only.</small>
+  </div>
+ </div>
+</dialog>
+<script type="module" src="/src/game.ts"></script>
+</body></html>
